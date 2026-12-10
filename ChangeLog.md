@@ -1,5 +1,44 @@
 #  Setup Manager - Change Log
 
+## 1.5
+
+(2026-12-10)
+
+- raised minimum macOS requirement to macOS Sonoma 14.6
+- User entry allows for custom fields and ordering (#24, #161, #244)
+  - new: custom user entry fields (#24, #182, #244)
+  - new user entry view: list of icons
+  - new `userEntries` key: an _ordered_ `array` of user entry fields, [details](Docs/UserEntry.md) (#161)
+  - profiles using the previous `userEntry` profile schema will continue to work (for now), but you need to switch to the new, `userEntries` format to use new features 
+  - user entry field requires just an `identifier` (#257)
+  - `userEntry.showForUserIDs` has been renamed to `showUserEntryForUserIDs` and moved to top-level
+  - `placeholder`, `default`, and `validationMessage` keys in a user entry now support substitution (#98)
+  - a warning is logged when a user entry field has more than six icons
+  - a field with `options` and no matching `default` requires the user to choose an option; legacy `userEntry` fields without a `default` keep preselecting the first option
+  - tabbing through fields moves scroll view (#259)
+- improved handling of computer name
+    - current computer name is always shown in user data file and webhooks (#237)
+    - `%computerName%` value added to substitutions (#152)
+- additional webhook `userEntry` sent during `waitForUserEntry` , [details](Docs/Webhooks.md) (#143)
+- now waits up to two minutes for the configuration profile to be installed
+  - stops with an error when `enrollmentActions` is empty, previously it would complete without performing any actions
+- log entry and line in "About this Mac…" when a newer version is available
+- updated built-in Installomator to v10.10
+- fixed a wrong file path in uninstall.sh (#229)
+- documentation updates and link fixes (#240)
+  - added documentation for `optionalFinalActions` (#253)
+  - added documentation for authenticated webhooks
+  - added documentation for `versionCheck`
+- many improvements for custom Jamf Pro schema, including localized values and dark mode variants for icons and images (#86)
+- Localizations
+  - 🇯🇵 日本語/Japanese (ja) (#224)
+  - 🇵🇹 Português/Portuguese (pt-PT) is now actually included (announced but missing in 1.4.7)
+  - 🇧🇬 Български/Bulgarian (bg) (#230)
+  - 🇮🇳 हिन्दी/Hindi (hi) (#230)
+  - 🇺🇦 Українська/Ukrainian (uk) (#243)
+  - 🇨🇿 Čeština/Czech
+  - general improvements to existing localizations
+
 ## 1.4.8
 
 (2026-11-17)

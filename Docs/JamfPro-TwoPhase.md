@@ -3,13 +3,14 @@
 In this simple example workflow, we run certain Jamf Pro policies depending on the department. This example can be expanded to other user entry data fields.
 
 - create Setup Manager configuration profile
-  - create a `userEntry` key with a list of options for the department:
+  - create a `userEntries` key with a list of options for the department:
 
 ```xml
-<key>userEntry</key>
-<dict>
-  <key>department</key>
+<key>userEntries</key>
+<array>
   <dict>
+    <key>identifier</key>
+    <string>department</string>
     <key>options</key>
     <array>
       <string>Sales</string>
@@ -18,7 +19,7 @@ In this simple example workflow, we run certain Jamf Pro policies depending on t
       <string>Marketing</string>
     </array>
   </dict>
-</dict>
+</array>
 ```
 
 Note that you need to have the matching departments in Jamf Pro.
